@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>h2t - Premium Handwriting to Study Notes Converter</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <i class="fas fa-file-signature logo-icon"></i>
+                <h1>h2t</h1>
+            </div>
+            <p>Convert your handwritten notes into clean, structured digital study notes using AI</p>
+        </header>
+
+        <!-- Main Dashboard Wrapper -->
+        <main class="dashboard">
+            
+            <!-- Section 1: Upload Card -->
+            <section id="uploadSection" class="glass-card upload-wrapper">
+                <div class="drag-area" id="dragArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <div class="upload-text">
+                        <h3>Drag & drop your handwritten notes</h3>
+                        <p>Supports PNG, JPG, or JPEG format</p>
+                    </div>
+                    <button class="btn-select" id="selectBtn">Select File</button>
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+            </section>
+
+            <!-- Section 2: Loading State -->
+            <section id="loadingSection" class="glass-card loading-wrapper hidden">
+                <div class="loading-spinner-box">
+                    <div class="spinner-circle"></div>
+                    <div class="spinner-circle-inner"></div>
+                </div>
+                <div class="loading-status-title">Processing Notes</div>
+                <div class="loading-steps-list">
+                    <div class="step-item" id="step-1">
+                        <i class="fas fa-circle-notch fa-spin hidden"></i>
+                        <span>Reading & compressing image...</span>
+                    </div>
+                    <div class="step-item" id="step-2">
+                        <i class="fas fa-circle-notch fa-spin hidden"></i>
+                        <span>Transcribing with Azure OpenAI...</span>
+                    </div>
+                    <div class="step-item" id="step-3">
+                        <i class="fas fa-circle-notch fa-spin hidden"></i>
+                        <span>Formatting Markdown & DOCX...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Side-by-Side Results & Editor -->
+            <section id="resultsSection" class="results-container hidden">
+                
+                <!-- Left Column: Source Image Preview -->
+                <div class="glass-card image-viewer">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fas fa-image"></i>
+                            <span>Original Handwriting</span>
+                        </div>
+                    </div>
+                    <div class="image-canvas-container">
+                        <img id="imgPreview" src="" alt="Handwritten notes source">
+                    </div>
+                </div>
+
+                <!-- Right Column: Transcribed Markdown Editor -->
+                <div class="glass-card editor-viewer">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Transcribed Study Notes</span>
+                        </div>
+                        <div class="tabs">
+                            <button class="tab-btn active" id="tabPreviewBtn">Preview</button>
+                            <button class="tab-btn" id="tabRawBtn">Raw Markdown</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Preview Tab Container -->
+                    <div class="content-pane markdown-body" id="previewPane">
+                        <!-- Marked parsed HTML goes here -->
+                    </div>
+                    
+                    <!-- Raw Edit Tab Container -->
+                    <div class="content-pane hidden" id="rawPane">
+                        <textarea class="raw-textarea" id="rawTextarea" placeholder="Edit Markdown content here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Footer Action Controls -->
+                <div class="actions-footer">
+                    <div class="actions-group">
+                        <button class="btn btn-primary" id="btnUploadNew">
+                            <i class="fas fa-plus"></i> Upload New
+                        </button>
+                        <button class="btn" id="btnCopy">
+                            <i class="fas fa-copy"></i> Copy Markdown
+                        </button>
+                    </div>
+                    
+                    <div class="actions-group">
+                        <div class="info-badge" id="tokenBadge">
+                            Tokens used: <span>0</span>
+                        </div>
+                        <div class="info-badge cached hidden" id="cacheBadge">
+                            <i class="fas fa-bolt"></i> Cached
+                        </div>
+                    </div>
+
+                    <div class="actions-group">
+                        <button class="btn btn-success" id="btnDownloadMd">
+                            <i class="fas fa-download"></i> Download .md
+                        </button>
+                        <button class="btn btn-success" id="btnDownloadDocx">
+                            <i class="fas fa-file-word"></i> Download .docx
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Powered by Azure OpenAI GPT Vision API &bull; Created for high-efficiency learning</p>
+        </footer>
+
+    </div>
+
+    <!-- Custom Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
